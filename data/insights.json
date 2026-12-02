@@ -1,18 +1,18 @@
 {
   "findings": [
     {
-      "title": "Materials' 50-point lens gap signals earnings cliff",
-      "body": "Materials sits at the 36th percentile on forward earnings but the 87th on trailing, a 50-point split that implies 110 percent earnings growth. The market is pricing a near-doubling of profits that would make today's trailing multiple look like a bargain."
+      "title": "Materials' 52-point lens gap signals earnings cliff",
+      "body": "Materials trades at a forward P/E of 17.10 at the 36th percentile while its trailing multiple sits at 36.89 and the 88th percentile. The market is pricing in 116 percent earnings growth that would have to arrive almost entirely in the next twelve months, an unusually aggressive bet for a sector whose trailing earnings are already near a five-year high."
     },
     {
-      "title": "Health Care's 97th percentile forward multiple defies history",
-      "body": "Health Care's forward P/E of 19.81 is at the 97th percentile of its five-year range, yet the trailing multiple is only at the 76th. Analysts are underwriting 79 percent earnings growth — a bet that margins expand sharply from an already rich starting point."
+      "title": "Health Care's forward multiple defies trailing reality",
+      "body": "Health Care's forward P/E of 19.54 sits at the 93rd percentile of its five-year range, yet its trailing multiple of 34.97 is only at the 73rd percentile. That 44 percent compression implies analysts expect a 79 percent earnings surge, a level of optimism that has no precedent in the sector's recent history and leaves little room for disappointment."
     },
     {
-      "title": "Utilities' forward optimism clashes with trailing reality",
-      "body": "Utilities' forward P/E sits at the 28th percentile while its trailing multiple is at the 2nd, a 26-point gap despite just 4 percent expected earnings growth. The market is paying up for stability at a time when the sector's reported earnings are near historic lows."
+      "title": "Real Estate's month-long re-rating outruns fundamentals",
+      "body": "Real Estate's forward percentile jumped 33 points in a month to 44, while its forward P/E of 36.65 remains below the sector's five-year median. The market is bidding up the multiple on expectations of a mere 3 percent earnings decline, suggesting the re-rating is driven by sentiment rather than a material improvement in the underlying cash flows."
     }
   ],
   "model": "~deepseek/deepseek-v4-flash-latest",
-  "as_of": "2026-11-27"
+  "as_of": "2026-12-01"
 }
