@@ -1,52 +1,55 @@
 {
-  "generated_at": "2026-12-02T04:14:47+00:00",
+  "generated_at": "2026-12-03T08:53:19+00:00",
   "sources": {
     "koyfin_pe": {
       "ok": true,
-      "as_of": "2026-12-01",
-      "prior_as_of": "2026-11-27",
+      "as_of": "2026-12-02",
+      "prior_as_of": "2026-12-01",
       "error": null
     },
     "koyfin_prices": {
       "ok": true,
-      "as_of": "2026-12-01",
-      "prior_as_of": "2026-11-27",
+      "as_of": "2026-12-02",
+      "prior_as_of": "2026-12-01",
       "error": null
     },
     "us10y": {
       "ok": true,
-      "as_of": "2026-12-02",
-      "prior_as_of": "2026-11-27",
+      "as_of": "2026-12-03",
+      "prior_as_of": "2026-12-02",
       "error": null
     },
     "fear_greed": {
       "ok": true,
-      "as_of": "2026-12-01",
-      "prior_as_of": "2026-11-27",
+      "as_of": "2026-12-03",
+      "prior_as_of": "2026-12-01",
       "error": null
     },
     "breadth": {
-      "ok": true,
+      "ok": false,
       "as_of": "2026-12-01",
-      "prior_as_of": "2026-11-27",
-      "error": null
+      "prior_as_of": "2026-12-01",
+      "error": "HTTP 423: {\"detail\":\"Our browser was detected by target site. Retry the request or try adjusting proxy country, proxy type and browser rendering settings. Our documentation: https://docs.scrapingant.com/ and su",
+      "missing": [
+        "ndx_breadth"
+      ]
     },
     "advance_decline": {
       "ok": true,
-      "as_of": "2026-11-30",
-      "prior_as_of": "2026-11-27",
+      "as_of": "2026-12-01",
+      "prior_as_of": "2026-11-30",
       "error": null
     },
     "cboe_vix": {
       "ok": true,
-      "as_of": "2026-12-01",
-      "prior_as_of": "2026-11-27",
+      "as_of": "2026-12-02",
+      "prior_as_of": "2026-12-01",
       "error": null
     },
     "cboe_vx": {
       "ok": true,
-      "as_of": "2026-11-30",
-      "prior_as_of": "2026-11-27",
+      "as_of": "2026-12-02",
+      "prior_as_of": "2026-11-30",
       "error": null
     }
   }
