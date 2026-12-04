@@ -1,18 +1,18 @@
 {
   "findings": [
     {
-      "title": "Materials' 58-point lens gap is extreme",
-      "body": "Materials sits at the 25th percentile on forward earnings but the 83rd on trailing, a 58-point spread that dwarfs every other sector. The market is underwriting 111 percent earnings growth, which would be a historic margin recovery, not a cyclical uptick."
+      "title": "Materials' 109% earnings bet is extreme",
+      "body": "Materials trades at 16.75x forward versus 35.01x trailing, a 52 percent compression that implies 109 percent earnings growth. That is the market underwriting a doubling of profits, a far more aggressive assumption than any other sector's implied growth."
     },
     {
-      "title": "Utilities' forward optimism meets trailing despair",
-      "body": "Utilities' forward multiple is at the 35th percentile while its trailing multiple sits at the 4th, a 31-point gap despite only 4 percent expected growth. Analysts are pricing in stability at a time when reported earnings have collapsed, a bet on mean reversion that looks fragile."
+      "title": "Utilities' forward multiple is a mirage",
+      "body": "Utilities' forward P/E of 18.08 sits at percentile 42, but its trailing multiple of 18.83 is at percentile 8, a 35-point gap. The forward lens looks middling only because analysts expect 4 percent growth; the trailing lens says the sector is nearly as cheap as it has been in five years."
     },
     {
-      "title": "Health Care's 96th percentile forward multiple",
-      "body": "Health Care's forward P/E is at the 96th percentile of its five-year range, yet the trailing multiple is only at the 75th. The 44 percent compression implies 79 percent earnings growth, an aggressive assumption for a sector that has already been bid up to near-record richness."
+      "title": "Real Estate's re-rating is unanchored",
+      "body": "Real Estate's forward percentile jumped 29 points in a month to 46, yet its forward P/E of 36.76 is barely above its trailing 35.86. The move is pure multiple expansion with no earnings support, as implied growth is a 2 percent decline."
     }
   ],
   "model": "~deepseek/deepseek-v4-flash-latest",
-  "as_of": "2026-12-02"
+  "as_of": "2026-12-03"
 }
