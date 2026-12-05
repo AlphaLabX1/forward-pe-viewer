@@ -1,18 +1,18 @@
 {
   "findings": [
     {
-      "title": "Materials' 109% earnings bet is extreme",
-      "body": "Materials trades at 16.75x forward versus 35.01x trailing, a 52 percent compression that implies 109 percent earnings growth. That is the market underwriting a doubling of profits, a far more aggressive assumption than any other sector's implied growth."
+      "title": "Materials' 52-point lens gap is extreme",
+      "body": "Materials trades at a 52 percent discount on forward versus trailing earnings, the widest gap in the table, with analysts pricing in 110 percent growth. That is a bet on a dramatic earnings inflection, not a sector being cheap in any ordinary sense."
     },
     {
-      "title": "Utilities' forward multiple is a mirage",
-      "body": "Utilities' forward P/E of 18.08 sits at percentile 42, but its trailing multiple of 18.83 is at percentile 8, a 35-point gap. The forward lens looks middling only because analysts expect 4 percent growth; the trailing lens says the sector is nearly as cheap as it has been in five years."
+      "title": "Utilities' forward multiple far outruns trailing",
+      "body": "Utilities' forward P/E sits at the 40th percentile of its five-year range while its trailing multiple is at the 7th, a 33-point gap despite only 4 percent implied growth. The market is paying up for stability, not for earnings acceleration, and the forward percentile has jumped 15 points in a month."
     },
     {
-      "title": "Real Estate's re-rating is unanchored",
-      "body": "Real Estate's forward percentile jumped 29 points in a month to 46, yet its forward P/E of 36.76 is barely above its trailing 35.86. The move is pure multiple expansion with no earnings support, as implied growth is a 2 percent decline."
+      "title": "Real Estate's valuation surge in a week",
+      "body": "Real Estate's forward P/E percentile jumped 25 points in one week, from near the middle of its range to the 57th, with no change in implied earnings growth, which is still a 3 percent decline. The multiple is being re-rated on sentiment, not on fundamentals."
     }
   ],
   "model": "~deepseek/deepseek-v4-flash-latest",
-  "as_of": "2026-12-03"
+  "as_of": "2026-12-04"
 }
