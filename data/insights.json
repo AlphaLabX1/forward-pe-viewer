@@ -1,18 +1,18 @@
 {
   "findings": [
     {
-      "title": "Materials' 52-point lens gap is extreme",
-      "body": "Materials trades at a 52 percent discount on forward versus trailing earnings, the widest gap in the table, with analysts pricing in 110 percent growth. That is a bet on a dramatic earnings inflection, not a sector being cheap in any ordinary sense."
+      "title": "Materials' 57-point lens gap is extreme",
+      "body": "Materials trades at 16.52x forward but 34.63x trailing, a 57-point percentile gap — the widest in the table. The market is pricing in 110 percent earnings growth, which would be a dramatic reversal from the sector's recent reported earnings."
     },
     {
-      "title": "Utilities' forward multiple far outruns trailing",
-      "body": "Utilities' forward P/E sits at the 40th percentile of its five-year range while its trailing multiple is at the 7th, a 33-point gap despite only 4 percent implied growth. The market is paying up for stability, not for earnings acceleration, and the forward percentile has jumped 15 points in a month."
+      "title": "Utilities' forward percentile jumped 15 points",
+      "body": "Utilities' forward P/E percentile rose 15 points in a month to 37, while its trailing percentile sits at just 6. The 32-point gap between lenses suggests investors are paying up for future earnings stability, not for what the sector has already delivered."
     },
     {
-      "title": "Real Estate's valuation surge in a week",
-      "body": "Real Estate's forward P/E percentile jumped 25 points in one week, from near the middle of its range to the 57th, with no change in implied earnings growth, which is still a 3 percent decline. The multiple is being re-rated on sentiment, not on fundamentals."
+      "title": "Real Estate's forward percentile surged 30 points",
+      "body": "Real Estate's forward percentile jumped 30 points in a month to 53, yet its forward P/E of 37.14 is only at the midpoint of its five-year range. The move is a repricing of expected earnings, not a change in the multiple itself."
     }
   ],
   "model": "~deepseek/deepseek-v4-flash-latest",
-  "as_of": "2026-12-04"
+  "as_of": "2026-12-07"
 }
