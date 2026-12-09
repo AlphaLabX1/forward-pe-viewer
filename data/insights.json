@@ -1,18 +1,18 @@
 {
   "findings": [
     {
-      "title": "Materials' 57-point lens gap is extreme",
-      "body": "Materials trades at 16.52x forward but 34.63x trailing, a 57-point percentile gap — the widest in the table. The market is pricing in 110 percent earnings growth, which would be a dramatic reversal from the sector's recent reported earnings."
+      "title": "Materials' 50-point lens gap",
+      "body": "Materials trades at 16.10x forward versus 32.19x trailing, a 50-point percentile gap — the widest in the table. The market is underwriting 100 percent earnings growth, which would be a historic margin recovery, not a normal cyclical upturn."
     },
     {
-      "title": "Utilities' forward percentile jumped 15 points",
-      "body": "Utilities' forward P/E percentile rose 15 points in a month to 37, while its trailing percentile sits at just 6. The 32-point gap between lenses suggests investors are paying up for future earnings stability, not for what the sector has already delivered."
+      "title": "Utilities' forward optimism vs trailing floor",
+      "body": "Utilities' forward P/E sits at percentile 33 while its trailing multiple is at percentile 4, a 29-point gap. Analysts see only 4 percent growth, so the forward richness is not about earnings — it is a bet that the sector's defensive premium persists despite a decade-low trailing valuation."
     },
     {
-      "title": "Real Estate's forward percentile surged 30 points",
-      "body": "Real Estate's forward percentile jumped 30 points in a month to 53, yet its forward P/E of 37.14 is only at the midpoint of its five-year range. The move is a repricing of expected earnings, not a change in the multiple itself."
+      "title": "Health Care's extreme forward percentile",
+      "body": "Health Care's forward P/E of 19.90 is at the 98th percentile of its five-year range, yet its trailing multiple is only at the 76th. The 44 percent multiple compression implies 79 percent earnings growth, a level of expected margin expansion that has no precedent in the sector's recent history."
     }
   ],
   "model": "~deepseek/deepseek-v4-flash-latest",
-  "as_of": "2026-12-07"
+  "as_of": "2026-12-09"
 }
