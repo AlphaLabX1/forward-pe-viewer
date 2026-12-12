@@ -1,18 +1,18 @@
 {
   "findings": [
     {
-      "title": "Materials' 49-point lens gap signals earnings bet",
-      "body": "Materials trades at a 49-point percentile gap between its forward and trailing lenses, the widest in the table. The market is underwriting 99 percent earnings growth, a bet that the current earnings trough is not the new normal."
+      "title": "Materials' 52-point lens gap signals earnings cliff",
+      "body": "Materials sits at the 19th percentile on forward earnings but the 70th on trailing, a 52-point split that is the widest in the table. The market is underwriting 101 percent earnings growth next year, which would be a historic reversal for a sector whose trailing multiple is already stretched."
     },
     {
-      "title": "Utilities' forward richness clashes with flat growth",
-      "body": "Utilities sits at the 33rd percentile forward but the 4th percentile trailing, a 29-point gap despite only 4 percent implied earnings growth. That is a valuation re-rating with no earnings story behind it, which is hard to sustain."
+      "title": "Utilities' trailing percentile collapses despite stable forward",
+      "body": "Utilities' forward P/E percentile is 24, yet its trailing percentile is 2, a 23-point gap that implies analysts expect essentially flat earnings. The forward multiple has barely compressed versus trailing, so the cheapness is entirely a function of reported earnings collapsing, not of the market repricing the sector."
     },
     {
-      "title": "Health Care's 97th percentile forward is a margin bet",
-      "body": "Health Care's forward multiple sits at the 97th percentile of its five-year range while the trailing multiple is only at the 75th. The 44 percent compression implies 78 percent earnings growth, which is an aggressive assumption at the top of the range."
+      "title": "Information Technology's forward percentile hits zero",
+      "body": "Information Technology's forward P/E percentile is 0, the cheapest it has been in five years, while its trailing percentile is 11. The 38 percent multiple compression forward versus trailing implies analysts expect 62 percent earnings growth, a bet that the sector's current earnings trough is not the new normal."
     }
   ],
   "model": "~deepseek/deepseek-v4-flash-latest",
-  "as_of": "2026-12-10"
+  "as_of": "2026-12-11"
 }
