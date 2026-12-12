@@ -1,16 +1,16 @@
 {
   "findings": [
     {
-      "title": "Materials' 52-point lens gap signals earnings cliff",
-      "body": "Materials sits at the 19th percentile on forward earnings but the 70th on trailing, a 52-point split that is the widest in the table. The market is underwriting 101 percent earnings growth next year, which would be a historic reversal for a sector whose trailing multiple is already stretched."
+      "title": "Materials' 50-point lens gap",
+      "body": "Materials trades at a 50-point percentile gap between trailing and forward lenses, the widest in the table. The market is underwriting 101 percent earnings growth, a bet that a cyclical trough is about to reverse violently."
     },
     {
-      "title": "Utilities' trailing percentile collapses despite stable forward",
-      "body": "Utilities' forward P/E percentile is 24, yet its trailing percentile is 2, a 23-point gap that implies analysts expect essentially flat earnings. The forward multiple has barely compressed versus trailing, so the cheapness is entirely a function of reported earnings collapsing, not of the market repricing the sector."
+      "title": "Utilities' trailing percentile collapse",
+      "body": "Utilities' trailing P/E sits at percentile 0, its cheapest five-year reading, while the forward lens is at percentile 18. The 21-point one-week drop in forward percentile suggests the market is repricing the sector's defensiveness as rates stay higher."
     },
     {
-      "title": "Information Technology's forward percentile hits zero",
-      "body": "Information Technology's forward P/E percentile is 0, the cheapest it has been in five years, while its trailing percentile is 11. The 38 percent multiple compression forward versus trailing implies analysts expect 62 percent earnings growth, a bet that the sector's current earnings trough is not the new normal."
+      "title": "Financials' month-long derating",
+      "body": "Financials' forward percentile fell 24 points in one month, the steepest monthly move in the table, yet the multiple compression is only 9 percent. The market is cutting estimates faster than it is cutting the price, leaving the forward P/E at a modest percentile 33."
     }
   ],
   "model": "~deepseek/deepseek-v4-flash-latest",
