@@ -1,16 +1,16 @@
 {
   "findings": [
     {
-      "title": "Materials' 98% earnings bet is extreme",
-      "body": "Materials sits at its 12th percentile forward but 50th percentile trailing, a 38-point gap. The forward multiple is half the trailing one, implying analysts expect earnings to nearly double — an unusually aggressive underwrite for a sector that has not yet shown it."
+      "title": "Materials' 39-point lens gap is extreme",
+      "body": "Materials trades at 15.15x forward versus 30.28x trailing, a 39-point percentile gap — the widest in the table. The market is underwriting 100 percent earnings growth, a bet that looks aggressive for a sector at the 50th percentile of its own trailing range."
     },
     {
-      "title": "Health Care's cheapness is a margin bet",
-      "body": "Health Care's forward multiple is 44 percent below trailing, yet the percentile gap between lenses is only 6 points. That compression is analysts pricing in a 79 percent earnings jump, a forecast that has already driven the forward percentile down 22 points in a week — the market is not waiting to see it."
+      "title": "Health Care's 44% compression implies 79% growth",
+      "body": "Health Care's forward multiple is 44 percent below trailing, yet the implied next-12m earnings growth is 79 percent. That compression is a bet on sharp margin expansion, an unusual thing to underwrite when the forward percentile has dropped 22 points in a week."
     },
     {
-      "title": "Information Technology's floor is a trap",
-      "body": "Information Technology's forward P/E is at its five-year low percentile of 0, unchanged over the week and month, while the trailing multiple sits at the 9th percentile. The 38 percent compression implies 62 percent earnings growth, but the flat percentile moves suggest the market is not rewarding the sector — the cheapness is a signal of doubt, not opportunity."
+      "title": "Utilities' trailing percentile sits at zero",
+      "body": "Utilities' trailing P/E of 17.65 is at the 0th percentile of its five-year range, the cheapest it has been, while the forward multiple is at the 19th. The 19-point gap between lenses suggests analysts expect earnings to stay flat, but the market is pricing in no deterioration at all."
     }
   ],
   "model": "~deepseek/deepseek-v4-flash-latest",
