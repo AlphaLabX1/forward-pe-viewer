@@ -2,17 +2,17 @@
   "findings": [
     {
       "title": "Materials' 39-point lens gap is extreme",
-      "body": "Materials trades at 15.15x forward versus 30.28x trailing, a 39-point percentile gap — the widest in the table. The market is underwriting 100 percent earnings growth, a bet that looks aggressive for a sector at the 50th percentile of its own trailing range."
+      "body": "Materials trades at 15.07x forward but 30.31x trailing, a 50 percent compression that implies 101 percent earnings growth. That is the widest percentile gap in the table, and it puts the forward multiple at the 12th percentile of its five-year range while the trailing sits at the 50th — the market is pricing a near-doubling of earnings that the trailing record does not support."
     },
     {
-      "title": "Health Care's 44% compression implies 79% growth",
-      "body": "Health Care's forward multiple is 44 percent below trailing, yet the implied next-12m earnings growth is 79 percent. That compression is a bet on sharp margin expansion, an unusual thing to underwrite when the forward percentile has dropped 22 points in a week."
+      "title": "Utilities' trailing multiple is at a five-year low",
+      "body": "Utilities' trailing P/E of 17.66 sits at the 0th percentile of its own five-year range, yet the forward multiple is at the 19th percentile with only 4 percent implied growth. The sector has been repriced to its cheapest in five years on reported earnings, but the forward lens barely moves — a sign the cheapness is not expected to persist."
     },
     {
-      "title": "Utilities' trailing percentile sits at zero",
-      "body": "Utilities' trailing P/E of 17.65 is at the 0th percentile of its five-year range, the cheapest it has been, while the forward multiple is at the 19th. The 19-point gap between lenses suggests analysts expect earnings to stay flat, but the market is pricing in no deterioration at all."
+      "title": "Health Care's forward percentile collapsed in a month",
+      "body": "Health Care's forward P/E percentile dropped 23 points in one month to the 76th, while the trailing multiple sits at the 69th percentile. The forward multiple of 18.95 is still richer than the trailing 33.83 implies, but the rapid repricing suggests analysts are cutting estimates faster than the market is adjusting the multiple."
     }
   ],
   "model": "~deepseek/deepseek-v4-flash-latest",
-  "as_of": "2026-12-15"
+  "as_of": "2026-12-16"
 }
