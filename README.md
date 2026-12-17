@@ -8,7 +8,7 @@ result.
 
 ## What the page shows
 
-The page is one self-contained `index.html` with fourteen numbered cards. Cards
+The page is one self-contained `index.html` with fifteen numbered cards. Cards
 01 to 04 have a Forward / Trailing lens toggle.
 
 | Card | Content |
@@ -27,6 +27,7 @@ The page is one self-contained `index.html` with fourteen numbered cards. Cards
 | 12 | SPY, the cumulative S&P 500 advance/decline line, daily net advancers, and the McClellan Oscillator |
 | 13 | VIX / VIX3M against SPY with backwardation bands, a 9D to 6M term-curve snapshot, and forward SPY returns by curve state and exit |
 | 14 | Daily default v2 VX calendar-spread and Z1 short-UVXY rule outputs, next actions, and last five closed trades |
+| 15 | Forward returns by breadth quintile for SPY or QQQ over 1, 3, 6 and 12 months, with 200-day and 50-day breadth and today's quintile highlighted |
 
 The page date is the date of the latest Koyfin P/E reading. Each card shows
 the date of its own data. A source that failed to fetch, or whose data is

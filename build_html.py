@@ -993,6 +993,102 @@ def render_fg_stats(stats):
     )
 
 
+QUINTILE_HORIZONS = (("1M", 21), ("3M", 63), ("6M", 126), ("12M", 252))
+
+
+def breadth_quintile_payload(
+    readings: list[tuple[str, float]], price_points: list[tuple[str, float]],
+) -> dict | None:
+    """Group ascending, non-null breadth readings by full-history quintile."""
+    if not readings or not price_points:
+        return None
+    from bisect import bisect_right
+
+    values = sorted(v for _, v in readings)
+    cuts = [values[len(values) * k // 5] for k in range(1, 5)]
+
+    def quintile(v):
+        return 5 - bisect_right(cuts, v)
+
+    dates = [d for d, _ in price_points]
+    prices = [p for _, p in price_points]
+    keys = (1, 2, 3, 4, 5, "all")
+    days = dict.fromkeys(keys, 0)
+    returns = {key: {h: [] for h, _ in QUINTILE_HORIZONS} for key in keys}
+    for d, v in readings:
+        i = bisect_right(dates, d) - 1
+        if i < 0 or (date.fromisoformat(d) - date.fromisoformat(dates[i])).days > 7:
+            continue
+        q = quintile(v)
+        days[q] += 1
+        days["all"] += 1
+        for h, sessions in QUINTILE_HORIZONS:
+            if i + sessions >= len(prices):
+                continue
+            r = (prices[i + sessions] / prices[i] - 1) * 100
+            returns[q][h].append(r)
+            returns["all"][h].append(r)
+
+    # Round only for display, after assigning ties and counting positive returns.
+    edges = [0.0, *(round(c * 10) / 10 for c in cuts), 100.0]
+    buckets = []
+    for key in keys:
+        lo, hi = (0.0, 100.0) if key == "all" else (edges[5 - key], edges[6 - key])
+        cells = []
+        for h, rr in returns[key].items():
+            cells.append({
+                "h": h, "n": len(rr),
+                "mean": round(statistics.fmean(rr), 1) if rr else None,
+                "median": round(statistics.median(rr), 1) if rr else None,
+                "win": round(100 * sum(r > 0 for r in rr) / len(rr), 1) if rr else None,
+            })
+        buckets.append({"key": key, "lo": lo, "hi": hi, "days": days[key], "cells": cells})
+    latest, value = readings[-1]
+    return {
+        "start": readings[0][0], "end": latest, "cuts": edges[1:-1], "buckets": buckets,
+        "today": {"date": latest, "value": round(value * 10) / 10, "q": quintile(value)},
+    }
+
+
+def render_breadth_quintile_stats(payloads):
+    head = "".join(f"<th>{h} median</th>" for h, _ in QUINTILE_HORIZONS)
+    tables = []
+    for index, measures in payloads.items():
+        for measure, stats in measures.items():
+            hidden = "" if (index, measure) == ("sp500", "b200") else " hidden"
+            wrap = f'<div class="sig-wrap" data-bq-stats="{index}-{measure}"{hidden}>'
+            if not stats:
+                tables.append(wrap + "<p style='color:var(--dim)'>Not enough data for breadth quintiles.</p></div>")
+                continue
+            rows = []
+            for b in stats["buckets"]:
+                today = b["key"] == stats["today"]["q"]
+                label = "All days" if b["key"] == "all" else f'Q{b["key"]}'
+                if today:
+                    label += " · Today"
+                cells = []
+                for c in b["cells"]:
+                    if c["median"] is None:
+                        cells.append('<td><span class="sig-med">–</span></td>')
+                        continue
+                    cls = "pos" if c["median"] > 0 else "neg" if c["median"] < 0 else ""
+                    cells.append(
+                        f'<td><span class="sig-med {cls}">{c["median"]:+.1f}%</span>'
+                        f'<span class="sig-win">{c["win"]:.0f}% up · n={c["n"]}</span></td>'
+                    )
+                row_cls = "bq-today" if today else "sig-base" if b["key"] == "all" else ""
+                rows.append(
+                    f'<tr class="{row_cls}"><td>{label}'
+                    f'<span class="sig-cond-sub">{b["lo"]:.1f}–{b["hi"]:.1f}%</span></td>'
+                    f'<td><span class="sig-med">{b["days"]:,}</span></td>{"".join(cells)}</tr>'
+                )
+            tables.append(
+                f'{wrap}<table class="sig-table"><thead><tr><th>Quintile</th><th>Days</th>{head}</tr></thead>'
+                f'<tbody>{"".join(rows)}</tbody></table></div>'
+            )
+    return "".join(tables)
+
+
 def _ordinal(n: int) -> str:
     suffix = "th" if 10 <= n % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
     return f"{n}{suffix}"
@@ -1204,6 +1300,7 @@ CARD_SOURCES = {
     "14": ("cboe_vx", "koyfin_prices"),
     "14_v2": ("cboe_vx",),
     "14_u1": ("cboe_vx", "koyfin_prices"),
+    "15": ("breadth", "koyfin_prices"),
 }
 
 
@@ -1337,11 +1434,19 @@ def build() -> Path:
 
     # Valuation panel (section 08), built per index, switchable in the UI.
     qqq_pe = _round_series(_load_csv_points(QQQ_PE_CSV), 4)
-    qqq_price = _round_series(_load_csv_points(QQQ_PRICE_CSV), 2)
+    qqq_raw = _load_csv_points(QQQ_PRICE_CSV)
+    qqq_price = _round_series(qqq_raw, 2)
     rsp_price = _round_series(_load_csv_points(RSP_PRICE_CSV), 3)
     qqew_price = _round_series(_load_csv_points(QQEW_PRICE_CSV), 3)
     breadth_rows = load_breadth_rows(BREADTH_CSV)
     ndx_breadth_rows = load_breadth_rows(NDX_BREADTH_CSV)
+    breadth_quintiles = {
+        index: {
+            "b200": breadth_quintile_payload([(d, v) for d, _, v in rows if v is not None], prices),
+            "b50": breadth_quintile_payload([(d, v) for d, v, _ in rows if v is not None], prices),
+        }
+        for index, rows, prices in (("sp500", breadth_rows, spx_raw), ("ndx", ndx_breadth_rows, qqq_raw))
+    }
     divergence = divergence_payload(spx_points, breadth_rows)
     valuation_spy = valuation_payload(spx_forward_pe, us10y_points)
     valuation_qqq = valuation_payload(qqq_pe, us10y_points)
@@ -1393,6 +1498,7 @@ def build() -> Path:
             "sp500": breadth_series(breadth_rows),
             "ndx": breadth_series(ndx_breadth_rows),
         },
+        "breadth_quintiles": breadth_quintiles,
         "divergence": divergence,
         "equal_weight": {
             "rsp_spy": _round_series(rsp_spy, 6),
@@ -1419,6 +1525,7 @@ def build() -> Path:
         .replace("__VIX_READOUT__", render_vix_readout(vix_payload))
         .replace("__VIX_STATS__", render_vix_stats(vix_payload))
         .replace("__VIX_SIGNALS__", render_vix_signals(signal_payload, fresh))
+        .replace("__BQ_STATS__", render_breadth_quintile_stats(breadth_quintiles))
         .replace("__STANDFIRST__", render_standfirst(standfirst(forward["summary"], fg_points[-1] if fg_points else None)))
         .replace("__INSIGHTS__", render_insights(forward["latest_date"]))
         .replace("__ASK_CHIPS__", chips_html)
@@ -1734,6 +1841,7 @@ TEMPLATE = r"""<!doctype html>
   #ad-chart { width: 100%; height: 760px; }
   #vix-chart { width: 100%; height: 620px; }
   #vix-curve-chart { width: 100%; height: 300px; }
+  #bq-chart { width: 100%; height: 420px; }
 
   /* ─────────────────── Strip (dot distribution) ─────────────────── */
   .strip-frame {
@@ -2146,6 +2254,9 @@ TEMPLATE = r"""<!doctype html>
   .sig-med.neg { color: var(--hot); }
   .sig-win { display: block; font-size: 10.5px; color: var(--dim); margin-top: 3px; }
   .sig-base td { opacity: 0.75; }
+  .bq-today { background: rgba(139,124,246,0.12); }
+  .sig-table .bq-today td:first-child { color: var(--accent-hi); }
+  [data-bq-stats] td { white-space: nowrap; }
   .div-stats .sig-table { min-width: 0; }
   .div-stats .sig-base-cell { opacity: 0.75; }
   .div-note { font-family: var(--font-mono); font-size: 10.5px; color: var(--dim); margin: 10px 0 0; }
@@ -2723,6 +2834,34 @@ TEMPLATE = r"""<!doctype html>
         <div class="card-aside">VX · Cboe · UVXY · Koyfin__ASOF_14__</div>
       </div>
       __VIX_SIGNALS__
+    </section>
+
+    <!-- ═══ 15. Forward returns by breadth quintile ═══ -->
+    <section class="card" id="breadth-quintile-card">
+      <div class="card-head">
+        <div class="card-title">
+          <span class="card-num">15</span>
+          <div>
+            <h2>Forward returns by breadth quintile</h2>
+            <p class="lede" id="bq-lede">We split trading days since <span id="bq-start"></span> into fifths by the share of index members above their moving average. Bars show the average price return of <span id="bq-ticker"></span> over the next 1, 3, 6 and 12 months. The windows overlap, so this describes history and gives no trading signal.
+              <span id="bq-history"><a href="https://ceritypartners.com/insights/does-the-u-s-equity-market-suffer-from-bad-breadth/">LPL Research’s 1991–2023 chart</a> showed an average 12-month loss for the lowest fifth, but since 2006 only readings from 2007–08 averaged a loss, and most other low readings were followed by gains.</span>
+            </p>
+          </div>
+        </div>
+        <div class="card-aside">Daily · price returns__ASOF_15__</div>
+      </div>
+      <div class="chart-controls">
+        <div class="seg">
+          <button data-bq-index="sp500" class="active">S&amp;P 500</button>
+          <button data-bq-index="ndx">Nasdaq-100</button>
+        </div>
+        <div class="seg">
+          <button data-bq-measure="b200" class="active">% above 200-day</button>
+          <button data-bq-measure="b50">% above 50-day</button>
+        </div>
+      </div>
+      <div class="chart-wrap"><div id="bq-chart"></div></div>
+      __BQ_STATS__
     </section>
 
     <!-- ═══ Footer ═══ -->
@@ -4130,6 +4269,96 @@ function stickSolo(id) {
     legend: { orientation: "h", x: 0, y: 1.02, yanchor: "bottom", font: { family: MONO, size: 10, color: "#9BA0AB" } },
   });
   Plotly.react("vix-curve-chart", traces, layout, chartConfig);
+})();
+
+// ═══ Section 15: forward returns by breadth quintile ═══
+(function renderBreadthQuintiles() {
+  const card = document.getElementById("breadth-quintile-card");
+  const chart = document.getElementById("bq-chart");
+  const colors = ["#60A5FA", "#A78BFA", "#F0A868", "#34D399"];
+  let width;
+
+  function render() {
+    const index = card.querySelector("[data-bq-index].active").dataset.bqIndex;
+    const measure = card.querySelector("[data-bq-measure].active").dataset.bqMeasure;
+    const stats = DATA.breadth_quintiles[index][measure];
+    card.querySelectorAll("[data-bq-stats]").forEach(el => {
+      el.hidden = el.dataset.bqStats !== index + "-" + measure;
+    });
+    chart.parentElement.hidden = !stats;
+    document.getElementById("bq-lede").hidden = !stats;
+    if (!stats) return;
+
+    document.getElementById("bq-start").textContent = stats.start;
+    document.getElementById("bq-ticker").textContent = index === "sp500" ? "SPY" : "QQQ";
+    document.getElementById("bq-history").hidden = index !== "sp500" || measure !== "b200";
+    width = chart.clientWidth;
+    const narrow = width < 520;
+    const { buckets, today } = stats;
+    const labels = buckets.map(b => {
+      if (b.key === "all") return "All";
+      const range = Math.round(b.lo) + (width < 290 ? "–<br>" : "–") + Math.round(b.hi) + "%";
+      return b.key + "<br>" + (narrow ? range : "(" + range + ")");
+    });
+    const signed = v => v === null ? "–" : (v > 0 ? "+" : "") + v.toFixed(1) + "%";
+    const traces = buckets[0].cells.map(({ h }, i) => {
+      const cells = buckets.map(b => b.cells[i]);
+      return {
+        type: "bar", name: h, marker: { color: colors[i] },
+        x: labels, y: cells.map(c => c.mean),
+        text: cells.map(c => signed(c.mean)), textposition: narrow ? "none" : "outside",
+        constraintext: "none",
+        textangle: width < 900 ? -90 : 0, textfont: { family: BODY, size: 10, color: "#DDE0E5" },
+        customdata: cells.map(c => [signed(c.median), c.win, c.n]),
+        hovertemplate: "<b>" + h + " · %{x}</b><br>Mean %{text}<br>Median %{customdata[0]}" +
+          "<br>%{customdata[1]:.0f}% up · n=%{customdata[2]}<extra></extra>",
+      };
+    });
+    const means = traces.flatMap(t => t.y).filter(v => v !== null);
+    const low = Math.min(0, ...means), high = Math.max(0, ...means);
+    const pad = (high - low || 1) * (narrow ? 0.06 : width < 900 ? 0.22 : 0.12);
+    const center = (today.q - 0.5) / buckets.length;
+    const inset = Math.min(0.5, 90 / (width - 40));
+    const layout = {
+      ...baseLayout, barmode: "group", bargap: 0.15, bargroupgap: 0.08, hovermode: "closest",
+      margin: { l: narrow ? 32 : 48, r: 8, t: 38, b: 80 },
+      legend: { ...baseLayout.legend, x: 0.5, xanchor: "center", y: -0.16 },
+      xaxis: {
+        ...baseLayout.xaxis, type: "category", fixedrange: true, tickangle: 0,
+        range: [-0.5, buckets.length - 0.5], autorange: false,
+        tickfont: { family: BODY, size: narrow ? 9 : 11, color: "#9BA0AB" },
+      },
+      yaxis: {
+        ...baseLayout.yaxis, title: "", ticksuffix: "%", fixedrange: true,
+        range: [low < 0 ? low - pad : 0, high + pad],
+        zeroline: true, zerolinecolor: "#9BA0AB",
+      },
+      shapes: [{
+        type: "rect", xref: "paper", yref: "paper", layer: "below",
+        x0: (today.q - 1) / buckets.length, x1: today.q / buckets.length, y0: 0, y1: 1,
+        fillcolor: "rgba(139,124,246,0.12)", line: { width: 0 },
+      }],
+      annotations: [{
+        xref: "paper", yref: "paper", x: Math.max(inset, Math.min(1 - inset, center)), y: 1.02,
+        xanchor: "center", yanchor: "bottom", showarrow: false,
+        text: "Today " + today.value.toFixed(1) + "% · " + today.date,
+        font: { family: MONO, size: 11, color: "#C4B5FD" },
+      }],
+    };
+    Plotly.react(chart, traces, layout, { ...chartConfig, displayModeBar: false });
+  }
+
+  card.querySelectorAll("[data-bq-index], [data-bq-measure]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      btn.parentElement.querySelector(".active").classList.remove("active");
+      btn.classList.add("active");
+      render();
+    });
+  });
+  render();
+  new ResizeObserver(() => {
+    if (chart.clientWidth && chart.clientWidth !== width) render();
+  }).observe(chart);
 })();
 });
 </script>
