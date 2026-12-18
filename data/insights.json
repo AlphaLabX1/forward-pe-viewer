@@ -1,18 +1,18 @@
 {
   "findings": [
     {
-      "title": "Materials' 39-point lens gap is extreme",
-      "body": "Materials trades at 15.07x forward but 30.31x trailing, a 50 percent compression that implies 101 percent earnings growth. That is the widest percentile gap in the table, and it puts the forward multiple at the 12th percentile of its five-year range while the trailing sits at the 50th — the market is pricing a near-doubling of earnings that the trailing record does not support."
+      "title": "Materials' 100% growth bet is extreme",
+      "body": "Materials trades at 15.29x forward versus 30.59x trailing, a 50 percent compression that implies 100 percent earnings growth. That is the largest implied growth in the table, yet the forward percentile sits at 13, suggesting the market is pricing in a dramatic rebound that has not shown up in reported earnings."
     },
     {
-      "title": "Utilities' trailing multiple is at a five-year low",
-      "body": "Utilities' trailing P/E of 17.66 sits at the 0th percentile of its own five-year range, yet the forward multiple is at the 19th percentile with only 4 percent implied growth. The sector has been repriced to its cheapest in five years on reported earnings, but the forward lens barely moves — a sign the cheapness is not expected to persist."
+      "title": "Real Estate defies the fear backdrop",
+      "body": "Real Estate's forward percentile jumped 20 points in a month to 62, while its trailing percentile is only 46. The sector is getting richer on forward estimates even as the Fear & Greed index sits at 32, a divergence that points to analysts underwriting a recovery in a rate-sensitive group."
     },
     {
-      "title": "Health Care's forward percentile collapsed in a month",
-      "body": "Health Care's forward P/E percentile dropped 23 points in one month to the 76th, while the trailing multiple sits at the 69th percentile. The forward multiple of 18.95 is still richer than the trailing 33.83 implies, but the rapid repricing suggests analysts are cutting estimates faster than the market is adjusting the multiple."
+      "title": "Utilities' trailing percentile hides a gap",
+      "body": "Utilities' trailing P/E sits at the 1st percentile of its five-year range, yet its forward percentile is 24, a 22-point gap. That spread implies analysts expect only 4 percent earnings growth, so the cheapness on reported earnings is not translating into a forward bargain."
     }
   ],
   "model": "~deepseek/deepseek-v4-flash-latest",
-  "as_of": "2026-12-16"
+  "as_of": "2026-12-17"
 }
