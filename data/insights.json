@@ -1,18 +1,18 @@
 {
   "findings": [
     {
-      "title": "Materials' 100% growth bet is extreme",
-      "body": "Materials trades at 15.29x forward versus 30.59x trailing, a 50 percent compression that implies 100 percent earnings growth. That is the largest implied growth in the table, yet the forward percentile sits at 13, suggesting the market is pricing in a dramatic rebound that has not shown up in reported earnings."
+      "title": "Materials' 59-point lens gap is extreme",
+      "body": "Materials trades at a forward P/E of 15.69 but a trailing P/E of 33.06, a 59-point percentile gap between the two lenses. That spread is the widest in the table and implies analysts expect 111 percent earnings growth, a bet that the sector's current earnings trough is about to reverse sharply."
     },
     {
-      "title": "Real Estate defies the fear backdrop",
-      "body": "Real Estate's forward percentile jumped 20 points in a month to 62, while its trailing percentile is only 46. The sector is getting richer on forward estimates even as the Fear & Greed index sits at 32, a divergence that points to analysts underwriting a recovery in a rate-sensitive group."
+      "title": "Real Estate's re-rating ignores earnings decline",
+      "body": "Real Estate's forward percentile jumped 18 points in a month to 62, yet its implied next-12m earnings growth is a 4 percent decline. The market is paying up for a sector whose forward multiple is already 37.51, suggesting the re-rating is driven by multiple expansion rather than any improvement in fundamentals."
     },
     {
-      "title": "Utilities' trailing percentile hides a gap",
-      "body": "Utilities' trailing P/E sits at the 1st percentile of its five-year range, yet its forward percentile is 24, a 22-point gap. That spread implies analysts expect only 4 percent earnings growth, so the cheapness on reported earnings is not translating into a forward bargain."
+      "title": "Utilities' forward multiple sits at a floor",
+      "body": "Utilities' trailing P/E sits at the 2nd percentile of its five-year range, yet its forward P/E is at the 27th percentile. That 24-point gap shows analysts expect only 4 percent earnings growth, so the forward multiple is not cheap in absolute terms — the sector is being valued as a low-growth bond proxy, not as a recovery story."
     }
   ],
   "model": "~deepseek/deepseek-v4-flash-latest",
-  "as_of": "2026-12-17"
+  "as_of": "2026-12-18"
 }

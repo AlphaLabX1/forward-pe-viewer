@@ -1,52 +1,79 @@
 {
-  "generated_at": "2026-12-18T13:44:38+00:00",
+  "generated_at": "2026-12-19T13:04:08+00:00",
   "sources": {
     "koyfin_pe": {
-      "ok": true,
-      "as_of": "2026-12-17",
-      "prior_as_of": "2026-12-16",
-      "error": null
-    },
-    "koyfin_prices": {
-      "ok": true,
-      "as_of": "2026-12-17",
-      "prior_as_of": "2026-12-16",
-      "error": null
-    },
-    "us10y": {
       "ok": true,
       "as_of": "2026-12-18",
       "prior_as_of": "2026-12-17",
       "error": null
     },
+    "koyfin_prices": {
+      "ok": true,
+      "as_of": "2026-12-18",
+      "prior_as_of": "2026-12-17",
+      "error": null
+    },
+    "us10y": {
+      "ok": true,
+      "as_of": "2026-12-18",
+      "prior_as_of": "2026-12-18",
+      "error": null
+    },
     "fear_greed": {
       "ok": true,
       "as_of": "2026-12-18",
-      "prior_as_of": "2026-12-16",
+      "prior_as_of": "2026-12-18",
       "error": null
     },
     "breadth": {
       "ok": true,
-      "as_of": "2026-12-17",
-      "prior_as_of": "2026-12-16",
+      "as_of": "2026-12-18",
+      "prior_as_of": "2026-12-17",
       "error": null
     },
     "advance_decline": {
-      "ok": true,
+      "ok": false,
       "as_of": "2026-12-17",
+      "prior_as_of": "2026-12-17",
+      "error": "HTTP 423: {\"detail\":\"Our browser was detected by target site. Retry the request or try adjusting proxy country, proxy type and browser rendering settings. Our documentation: https://docs.scrapingant.com/ and su",
+      "missing": [
+        "sp500_ad"
+      ]
+    },
+    "cftc": {
+      "ok": true,
+      "as_of": "2026-12-16",
       "prior_as_of": "2026-12-16",
       "error": null
     },
+    "aaii_sentiment": {
+      "ok": false,
+      "as_of": "2026-12-17",
+      "prior_as_of": "2026-12-17",
+      "error": "HTTP 423: {\"detail\":\"Our browser was detected by target site. Retry the request or try adjusting proxy country, proxy type and browser rendering settings. Our documentation: https://docs.scrapingant.com/ and su",
+      "missing": [
+        "aaii_sentiment"
+      ]
+    },
+    "aaii_allocation": {
+      "ok": false,
+      "as_of": "2026-11-01",
+      "prior_as_of": "2026-11-01",
+      "error": "HTTP 423: {\"detail\":\"Our browser was detected by target site. Retry the request or try adjusting proxy country, proxy type and browser rendering settings. Our documentation: https://docs.scrapingant.com/ and su",
+      "missing": [
+        "aaii_allocation"
+      ]
+    },
     "cboe_vix": {
       "ok": true,
-      "as_of": "2026-12-17",
-      "prior_as_of": "2026-12-16",
+      "as_of": "2026-12-18",
+      "prior_as_of": "2026-12-17",
       "error": null
     },
     "cboe_vx": {
       "ok": true,
-      "as_of": "2026-12-17",
-      "prior_as_of": "2026-12-16",
+      "as_of": "2026-12-18",
+      "prior_as_of": "2026-12-17",
       "error": null
     }
   }
