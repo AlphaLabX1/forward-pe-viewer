@@ -6,10 +6,11 @@ Data sources (post 2026-05 migration):
     endpoints. KIDs captured 2026-05-12; verifiable via the public search
     endpoint `POST /api/v1/bfc/tickers/search`.
   - Cboe daily-history CSVs for VIX, VIX3M, VIX9D and VIX6M.
+  - CFTC Traders in Financial Futures, by contract code.
   - MacroMicro, one shared session per run. Chart 50108 is the CNN Fear &
     Greed index (Koyfin doesn't carry sentiment data). Chart 81081 is S&P 500
     breadth, chart 96064 is Nasdaq-100 breadth, and chart 136200 is S&P 500
-    advancers and decliners.
+    advancers and decliners. Charts 20828 and 23218 cover AAII surveys.
 
 Outputs:
   data/<sid>_<slug>.csv           — forward P/E (12 series)
@@ -24,6 +25,8 @@ Outputs:
   data/sp500_breadth.csv          — % of S&P 500 above 50d / 200d MA
   data/ndx_breadth.csv            — % of Nasdaq-100 above 50d / 200d MA
   data/sp500_ad.csv               — S&P 500 advancers, unchanged, decliners
+  data/cftc_es.csv, data/cftc_nq.csv — weekly open interest and positions
+  data/aaii_sentiment.csv, data/aaii_allocation.csv — weekly and monthly surveys
   data/vix.csv, data/vix3m.csv, data/vix9d.csv, data/vix6m.csv — Cboe closes
 
 build_html.py reads only these committed CSVs, through the paths defined here.
@@ -108,6 +111,10 @@ FEAR_GREED_CSV = DATA_DIR / "fear_greed.csv"
 BREADTH_CSV = DATA_DIR / "sp500_breadth.csv"
 NDX_BREADTH_CSV = DATA_DIR / "ndx_breadth.csv"
 SP500_AD_CSV = DATA_DIR / "sp500_ad.csv"
+CFTC_ES_CSV = DATA_DIR / "cftc_es.csv"
+CFTC_NQ_CSV = DATA_DIR / "cftc_nq.csv"
+AAII_SENTIMENT_CSV = DATA_DIR / "aaii_sentiment.csv"
+AAII_ALLOCATION_CSV = DATA_DIR / "aaii_allocation.csv"
 VIX_CSV = DATA_DIR / "vix.csv"
 VIX3M_CSV = DATA_DIR / "vix3m.csv"
 VIX9D_CSV = DATA_DIR / "vix9d.csv"
@@ -150,6 +157,8 @@ PE_VALID_FROM = {
     ("trailing", 20518): "2018-06-20",
 }
 
+CFTC_COLUMNS = ("open_interest", "asset_mgr_long", "asset_mgr_short", "lev_long", "lev_short")
+
 CATALOG: dict[str, Series] = {
     **{
         f"{lens}/{sid}": Series(
@@ -172,6 +181,10 @@ CATALOG: dict[str, Series] = {
     "ndx_breadth": Series(NDX_BREADTH_CSV, ("above_50d", "above_200d"), 0.0, 100.0, merge=True),
     "sp500_ad": Series(SP500_AD_CSV, ("advancers", "unchanged", "decliners"),
                        0.0, 510.0, merge=True, min_reply_rows=200),
+    "cftc_es": Series(CFTC_ES_CSV, CFTC_COLUMNS, 0, 1e8, merge=True),
+    "cftc_nq": Series(CFTC_NQ_CSV, CFTC_COLUMNS, 0, 1e8, merge=True),
+    "aaii_sentiment": Series(AAII_SENTIMENT_CSV, ("bullish", "neutral", "bearish"), 0, 100, merge=True),
+    "aaii_allocation": Series(AAII_ALLOCATION_CSV, ("stocks", "bonds", "cash"), 0, 100, merge=True),
     "vix": Series(VIX_CSV, ("close",), 5.0, 200.0),
     "vix3m": Series(VIX3M_CSV, ("close",), 5.0, 200.0),
     "vix9d": Series(VIX9D_CSV, ("close",), 5.0, 200.0),
@@ -326,8 +339,33 @@ def fetch_cboe_vx(backfill: bool = False) -> list[list]:
     return sorted(rows)
 
 
+def fetch_cftc(contract_code: str) -> list[list]:
+    """TFF futures counts. Contract codes span the February 2022 market renames."""
+    date_field = "report_date_as_yyyy_mm_dd"
+    counts = ("open_interest_all", "asset_mgr_positions_long", "asset_mgr_positions_short",
+              "lev_money_positions_long", "lev_money_positions_short")
+    query = urllib.parse.urlencode({
+        "$select": ",".join((date_field, *counts)),
+        "$where": f"cftc_contract_market_code='{contract_code}'",
+        "$order": date_field,
+        "$limit": 5000,
+    })
+    url = "https://publicreporting.cftc.gov/resource/gpe5-46if.json?" + query
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as response:
+                return [[row[date_field][:10], *(int(row[k]) for k in counts)]
+                        for row in json.load(response)]
+        except Exception as exc:
+            if attempt == MAX_ATTEMPTS:
+                raise RuntimeError(f"CFTC {contract_code} failed after {attempt} attempts: {exc}") from exc
+            print(f"[retry] CFTC {contract_code} attempt {attempt}: {exc}", file=sys.stderr)
+            time.sleep(RETRY_BACKOFF_SEC)
+
+
 # ──────────────────────────────────────────────────────────────────────────────
-# CNN Fear & Greed fetcher (via MacroMicro chart 50108)
+# MacroMicro charts
 # ──────────────────────────────────────────────────────────────────────────────
 
 _SCRAPINGANT_KEY = os.environ.get("SCRAPINGANT_API_KEY")
@@ -344,6 +382,12 @@ MM_NDX_BREADTH_STATS = (18332, 25229)   # % above 50d MA, % above 200d MA
 MM_AD_CHART_ID = 136200
 MM_AD_SLUG = "us-s-p-500-advancers-and-decliners"
 MM_AD_STATS = (76090, 76092, 76091)   # advancers, unchanged, decliners
+MM_SENTIMENT_CHART_ID = 20828
+MM_SENTIMENT_SLUG = "us-aaii-sentimentsurvey"
+MM_SENTIMENT_STATS = (6783, 6784, 6785)  # bullish, neutral, bearish
+MM_ALLOCATION_CHART_ID = 23218
+MM_ALLOCATION_SLUG = "aaii-asset-allocation-survey"
+MM_ALLOCATION_STATS = (7363, 7366, 7367)  # stocks, bonds, cash
 MM_BASE = "https://en.macromicro.me"
 
 
@@ -532,6 +576,14 @@ def fetch_sp500_ad() -> list[list]:
     return _join_by_stat(fetch_mm_chart(MM_AD_CHART_ID, MM_AD_SLUG), MM_AD_STATS)
 
 
+def fetch_aaii_sentiment() -> list[list]:
+    return _join_by_stat(fetch_mm_chart(MM_SENTIMENT_CHART_ID, MM_SENTIMENT_SLUG), MM_SENTIMENT_STATS)
+
+
+def fetch_aaii_allocation() -> list[list]:
+    return _join_by_stat(fetch_mm_chart(MM_ALLOCATION_CHART_ID, MM_ALLOCATION_SLUG), MM_ALLOCATION_STATS)
+
+
 # ──────────────────────────────────────────────────────────────────────────────
 # Validation + storage
 # ──────────────────────────────────────────────────────────────────────────────
@@ -630,6 +682,12 @@ SOURCES: dict[str, dict[str, Callable[[], list[list]]]] = {
         "ndx_breadth": fetch_ndx_breadth,
     },
     "advance_decline": {"sp500_ad": fetch_sp500_ad},
+    "cftc": {
+        "cftc_es": partial(fetch_cftc, "13874A"),
+        "cftc_nq": partial(fetch_cftc, "209742"),
+    },
+    "aaii_sentiment": {"aaii_sentiment": fetch_aaii_sentiment},
+    "aaii_allocation": {"aaii_allocation": fetch_aaii_allocation},
     "cboe_vix": {name: partial(fetch_cboe, name.upper())
                  for name in ("vix", "vix3m", "vix9d", "vix6m")},
     "cboe_vx": {"vx_settle": fetch_cboe_vx},

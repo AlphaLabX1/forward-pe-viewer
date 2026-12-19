@@ -9,7 +9,7 @@ def status(**overrides):
     base = {
         source: {"ok": True, "as_of": "2026-09-24", "prior_as_of": "2026-09-23", "error": None}
         for source in ("koyfin_pe", "koyfin_prices", "us10y", "fear_greed", "breadth",
-                       "advance_decline")
+                       "advance_decline", "cftc", "aaii_sentiment", "aaii_allocation")
     }
     for source, entry in overrides.items():
         base[source] = {**base[source], **entry}
@@ -46,6 +46,20 @@ class FreshnessTest(unittest.TestCase):
     def test_source_behind_page_without_error_is_stale(self):
         fresh = freshness(status(breadth={"as_of": "2026-09-22"}), "2026-09-24")
         self.assertEqual(fresh["breadth"]["why"], "no new data")
+
+    def test_positioning_release_lags(self):
+        # Page date is Thursday. CFTC reports may trail by up to eight weekdays.
+        for day, stale in (("2026-09-15", False), ("2026-09-14", False), ("2026-09-11", True)):
+            fresh = freshness(status(cftc={"as_of": day}), "2026-09-24")
+            self.assertEqual(fresh["cftc"]["stale"], stale)
+            self.assertEqual("stale" in render_asof("16", fresh), stale)
+        self.assertIn("CFTC futures positions", render_stale_note(fresh))
+
+    def test_aaii_weekly_and_monthly_releases_have_separate_lags(self):
+        st = status(aaii_sentiment={"as_of": "2026-09-16"}, aaii_allocation={"as_of": "2026-08-01"})
+        self.assertEqual(render_stale_note(freshness(st, "2026-09-24")), "")
+        self.assertTrue(freshness(st, "2026-09-25")["aaii_sentiment"]["stale"])
+        self.assertTrue(freshness(st, "2026-10-12")["aaii_allocation"]["stale"])
 
     def test_missing_sector_is_named(self):
         pe = {"ok": False, "missing": ["forward/20520"], "error": "HTTP 500"}

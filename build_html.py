@@ -12,7 +12,11 @@ from pathlib import Path
 from typing import TypedDict
 
 from fetch import (
+    AAII_ALLOCATION_CSV,
+    AAII_SENTIMENT_CSV,
     BREADTH_CSV,
+    CFTC_ES_CSV,
+    CFTC_NQ_CSV,
     DATA_DIR as DATA,
     FEAR_GREED_CSV,
     NDX_BREADTH_CSV,
@@ -32,6 +36,7 @@ from fetch import (
     UVXY_PRICE_CSV,
     load_status,
     pe_csv,
+    read_rows,
 )
 from vix_signals import load_uvxy, load_vx, u1_replay, v2_replay
 
@@ -1089,6 +1094,111 @@ def render_breadth_quintile_stats(payloads):
     return "".join(tables)
 
 
+def positioning_payload(cftc_es, cftc_nq, aaii_alloc, aaii_sent) -> dict | None:
+    """Rank each measure against its own history, independent of the chart window."""
+    from bisect import bisect_right
+
+    def percentile(values):
+        # Ignore floating-point noise in ties between differences of percentages.
+        last = round(values[-1], 10)
+        return 100 * sum(round(v, 10) < last for v in values) / len(values)
+
+    def latest(day, values):
+        return {"date": day, "value": round(values[-1], 1), "percentile": percentile(values)}
+
+    def futures(rows):
+        points, levels, dates = [], [], []
+        for day, oi, am_long, am_short, lev_long, lev_short in rows or []:
+            if not oi or float(oi) <= 0:
+                continue
+            net = (float(am_long) - float(am_short)) / float(oi) * 100
+            lev = (float(lev_long) - float(lev_short)) / float(oi) * 100
+            points.append([day, round(net, 1), round(lev, 1)])
+            levels.append(net)
+            dates.append(date.fromisoformat(day))
+        if not points:
+            return None
+        # Reports can shift within a week or skip one altogether.
+        changes = []
+        for i, day in enumerate(dates):
+            j = bisect_right(dates, day - timedelta(days=70)) - 1
+            if j >= 0:
+                changes.append(levels[i] - levels[j])
+        return {
+            "points": points, "latest": latest(points[-1][0], levels),
+            "median": statistics.median(levels),
+            "change_10w": latest(points[-1][0], changes) if changes else None,
+        }
+
+    cftc = {"es": futures(cftc_es), "nq": futures(cftc_nq)}
+    allocation = sentiment = None
+    alloc = [[day, float(stocks), float(bonds) if bonds not in (None, "") else None,
+              float(cash) if cash not in (None, "") else None]
+             for day, stocks, bonds, cash in aaii_alloc or [] if stocks not in (None, "")]
+    if alloc:
+        allocation = {"points": alloc, "latest": latest(alloc[-1][0], [p[1] for p in alloc])}
+
+    spreads, averages, points = [], [], []
+    for day, bull, _, bear in aaii_sent or []:
+        if bull in (None, "") or bear in (None, ""):
+            continue
+        spreads.append(float(bull) - float(bear))
+        avg = None
+        if len(spreads) >= 4:
+            avg = statistics.fmean(spreads[-4:])
+            averages.append(avg)
+        points.append([day, round(spreads[-1], 1), round(avg, 1) if avg is not None else None])
+    if points:
+        reading = latest(points[-1][0], spreads)
+        reading["avg4"] = points[-1][2]
+        reading["avg4_percentile"] = percentile(averages) if averages else None
+        sentiment = {"points": points, "latest": reading}
+
+    if not (any(cftc.values()) or allocation or sentiment):
+        return None
+    return {"cftc": cftc, "aaii_alloc": allocation, "aaii_sent": sentiment}
+
+
+def render_positioning_stats(payload):
+    if not payload:
+        return '<p class="lede">Positioning data is unavailable.</p>'
+
+    def cell(value, rank, highlight=False):
+        cls = " neg" if highlight else ""
+        return (f'<td><span class="sig-med{cls}">{value}</span>'
+                f'<span class="sig-win">{_ordinal(round(rank))} percentile</span></td>')
+
+    rows = []
+    for label, series in (
+        ("Asset managers · S&amp;P 500 (ES)", payload["cftc"]["es"]),
+        ("Asset managers · Nasdaq-100 (NQ)", payload["cftc"]["nq"]),
+        ("AAII stock allocation", payload["aaii_alloc"]),
+        ("AAII bull − bear · 4-week average", payload["aaii_sent"]),
+    ):
+        if not series:
+            rows.append(f'<tr><td>{label}</td><td>Unavailable</td><td>–</td></tr>')
+            continue
+        reading = series["latest"]
+        if "avg4" in reading:
+            level = (cell(f'{reading["avg4"]:+.1f} pp', reading["avg4_percentile"])
+                     if reading["avg4"] is not None else "<td>Need 4 weeks</td>")
+        else:
+            level = cell(f'{reading["value"]:.1f}%', reading["percentile"])
+        change = series.get("change_10w")
+        delta = (cell(f'{change["value"]:+.1f} pp', change["percentile"], change["percentile"] <= 5)
+                 if change else "<td>–</td>")
+        rows.append(f'<tr><td>{label}<span class="sig-cond-sub">{reading["date"]}</span></td>'
+                    f'{level}{delta}</tr>')
+    return (
+        '<div class="sig-wrap"><table class="sig-table pos-table"><thead>'
+        '<tr><th>Measure</th><th>Latest</th><th>10-week change</th></tr></thead>'
+        f'<tbody>{"".join(rows)}</tbody></table></div>'
+        '<p class="div-note">The dotted line shows the full-history median net position. '
+        'The bold sentiment line is the four-week average. Percentiles use each measure’s full history. '
+        'Red marks changes at or below the 5th percentile. pp = percentage points.</p>'
+    )
+
+
 def _ordinal(n: int) -> str:
     suffix = "th" if 10 <= n % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
     return f"{n}{suffix}"
@@ -1279,6 +1389,9 @@ SOURCE_LABELS = {
     "fear_greed": "Fear & Greed",
     "breadth": "Breadth",
     "advance_decline": "Advancers/decliners",
+    "cftc": "CFTC futures positions",
+    "aaii_sentiment": "AAII sentiment",
+    "aaii_allocation": "AAII allocation",
     "cboe_vix": "VIX (Cboe)",
     "cboe_vx": "VX settles (Cboe)",
 }
@@ -1301,6 +1414,7 @@ CARD_SOURCES = {
     "14_v2": ("cboe_vx",),
     "14_u1": ("cboe_vx", "koyfin_prices"),
     "15": ("breadth", "koyfin_prices"),
+    "16": ("cftc", "aaii_sentiment", "aaii_allocation", "koyfin_prices"),
 }
 
 
@@ -1309,8 +1423,11 @@ def _series_label(name: str) -> str:
     return f"{SERIES[int(sid)]} {lens}" if sid.isdigit() else name
 
 
-# MacroMicro member counts and Cboe closes can arrive after the daily run.
-SOURCE_LAG_SESSIONS = {"advance_decline": 1, "cboe_vix": 1, "cboe_vx": 1}
+# Allow for late daily closes, weekly reports and first-of-month allocation dates.
+SOURCE_LAG_SESSIONS = {
+    "advance_decline": 1, "cboe_vix": 1, "cboe_vx": 1,
+    "cftc": 8, "aaii_sentiment": 6, "aaii_allocation": 50,
+}
 
 
 def _sessions_behind(as_of: str, page_date: str) -> int:
@@ -1447,6 +1564,10 @@ def build() -> Path:
         }
         for index, rows, prices in (("sp500", breadth_rows, spx_raw), ("ndx", ndx_breadth_rows, qqq_raw))
     }
+    positioning = positioning_payload(
+        read_rows(CFTC_ES_CSV), read_rows(CFTC_NQ_CSV),
+        read_rows(AAII_ALLOCATION_CSV), read_rows(AAII_SENTIMENT_CSV),
+    )
     divergence = divergence_payload(spx_points, breadth_rows)
     valuation_spy = valuation_payload(spx_forward_pe, us10y_points)
     valuation_qqq = valuation_payload(qqq_pe, us10y_points)
@@ -1499,6 +1620,7 @@ def build() -> Path:
             "ndx": breadth_series(ndx_breadth_rows),
         },
         "breadth_quintiles": breadth_quintiles,
+        "positioning": positioning,
         "divergence": divergence,
         "equal_weight": {
             "rsp_spy": _round_series(rsp_spy, 6),
@@ -1526,6 +1648,7 @@ def build() -> Path:
         .replace("__VIX_STATS__", render_vix_stats(vix_payload))
         .replace("__VIX_SIGNALS__", render_vix_signals(signal_payload, fresh))
         .replace("__BQ_STATS__", render_breadth_quintile_stats(breadth_quintiles))
+        .replace("__POS_STATS__", render_positioning_stats(positioning))
         .replace("__STANDFIRST__", render_standfirst(standfirst(forward["summary"], fg_points[-1] if fg_points else None)))
         .replace("__INSIGHTS__", render_insights(forward["latest_date"]))
         .replace("__ASK_CHIPS__", chips_html)
@@ -1842,6 +1965,8 @@ TEMPLATE = r"""<!doctype html>
   #vix-chart { width: 100%; height: 620px; }
   #vix-curve-chart { width: 100%; height: 300px; }
   #bq-chart { width: 100%; height: 420px; }
+  #pos-chart { width: 100%; height: 800px; }
+  #positioning-card button:disabled { cursor: default; opacity: 0.45; }
 
   /* ─────────────────── Strip (dot distribution) ─────────────────── */
   .strip-frame {
@@ -2409,6 +2534,11 @@ TEMPLATE = r"""<!doctype html>
     .chart-controls .seg button { padding: 5px 8px; font-size: 10px; }
     #ratio-chart { height: 390px; }
     #ad-chart { height: 600px; }
+    #pos-chart { height: 680px; }
+    .pos-table { min-width: 0; }
+    .pos-table th, .pos-table td, .pos-table td:first-child { padding: 9px 3px; font-size: 11px; }
+    .pos-table th { font-size: 10px; letter-spacing: 0; }
+    .pos-table .sig-med { white-space: nowrap; }
     #vix-chart { height: 500px; }
     .ratio-table th, .ratio-table td, .ratio-table td:first-child { padding: 9px 4px; font-size: 10.5px; }
     .ratio-table .sig-cond-sub { display: none; }
@@ -2864,6 +2994,36 @@ TEMPLATE = r"""<!doctype html>
       __BQ_STATS__
     </section>
 
+    <!-- ═══ 16. Positioning ═══ -->
+    <section class="card" id="positioning-card">
+      <div class="card-head">
+        <div class="card-title">
+          <span class="card-num">16</span>
+          <div>
+            <h2>Positioning: institutions and individuals</h2>
+            <p class="lede">BofA’s Fund Manager Survey isn’t public. The closest public measures are the CFTC’s weekly tally of asset managers’ net long positions in index futures and AAII’s surveys of individual investors. Futures positions include hedges, so the pace of change matters more than the level. These historical readings don’t give a trading signal.</p>
+          </div>
+        </div>
+        <div class="card-aside">Weekly · monthly__ASOF_16__</div>
+      </div>
+      <div id="pos-view" hidden>
+        <div class="chart-controls">
+          <div class="seg" role="group" aria-label="CFTC futures contract">
+            <button data-pos-index="es" class="active">S&amp;P 500</button>
+            <button data-pos-index="nq">Nasdaq-100</button>
+          </div>
+          <div class="seg" role="group" aria-label="Positioning date range">
+            <button data-pos-range="3y">3Y</button>
+            <button data-pos-range="5y" class="active">5Y</button>
+            <button data-pos-range="10y">10Y</button>
+            <button data-pos-range="all">All</button>
+          </div>
+        </div>
+        <div class="chart-wrap"><div id="pos-chart"></div></div>
+      </div>
+      __POS_STATS__
+    </section>
+
     <!-- ═══ Footer ═══ -->
     <footer>
       <div class="left">
@@ -2874,6 +3034,10 @@ TEMPLATE = r"""<!doctype html>
         <span>CNN Fear &amp; Greed, breadth, member counts · MacroMicro</span>
         <span class="dot">·</span>
         <span>VIX term structure · Cboe</span>
+        <span class="dot">·</span>
+        <span>Futures positions · CFTC</span>
+        <span class="dot">·</span>
+        <span>AAII surveys · MacroMicro</span>
       </div>
       <span>as of __LATEST_ISO__ · 5-year window</span>
     </footer>
@@ -4352,6 +4516,108 @@ function stickSolo(id) {
     btn.addEventListener("click", () => {
       btn.parentElement.querySelector(".active").classList.remove("active");
       btn.classList.add("active");
+      render();
+    });
+  });
+  render();
+  new ResizeObserver(() => {
+    if (chart.clientWidth && chart.clientWidth !== width) render();
+  }).observe(chart);
+})();
+
+// ═══ Section 16: Positioning ═══
+(function renderPositioningChart() {
+  const pos = DATA.positioning;
+  if (!pos) return;
+  const view = document.getElementById("pos-view");
+  const chart = document.getElementById("pos-chart");
+  view.hidden = false;
+  const spy = DATA.spx.points;
+  const stocks = pos.aaii_alloc?.points || [];
+  const sentiment = pos.aaii_sent?.points || [];
+  const series = [spy, stocks, sentiment, pos.cftc.es?.points, pos.cftc.nq?.points].filter(s => s?.length);
+  const first = series.map(s => s[0][0]).sort()[0];
+  const last = [LATEST, ...series.map(s => s[s.length - 1][0])].sort().pop();
+  let index = pos.cftc.es ? "es" : "nq";
+  let range = "5y", width;
+
+  function render() {
+    width = chart.clientWidth;
+    const narrow = width < 520;
+    const start = rangeStart(range, first).toISOString().slice(0, 10);
+    const futures = pos.cftc[index];
+    const traces = [], annotations = [];
+    const layout = {
+      ...baseLayout, showlegend: false, hovermode: "closest", annotations, shapes: [],
+      margin: { l: narrow ? 38 : 52, r: narrow ? 12 : 24, t: 30, b: 40 },
+      xaxis: { ...baseLayout.xaxis, anchor: "y4", range: [start, last], autorange: false,
+               nticks: narrow ? 4 : 9 },
+    };
+
+    function panel(id, domain, rows, title, color, axis) {
+      const visible = rows.filter(p => p[0] >= start);
+      layout["yaxis" + id] = {
+        ...baseLayout.yaxis, domain, title: "", nticks: 4, visible: !!visible.length, ...axis,
+      };
+      annotations.push({
+        xref: "paper", yref: "paper", x: 0, y: domain[1], xanchor: "left", yanchor: "bottom",
+        showarrow: false, text: title, font: { family: BODY, size: narrow ? 11 : 12, color },
+      });
+      if (!visible.length) annotations.push({
+        xref: "paper", yref: "paper", x: 0.5, y: (domain[0] + domain[1]) / 2,
+        showarrow: false, text: rows.length ? "No readings in this range" : "Data unavailable",
+      });
+      return function line(name, column, format, style) {
+        traces.push({
+          type: "scatter", mode: visible.length === 1 ? "markers" : "lines", name, yaxis: "y" + id,
+          x: visible.map(p => p[0]), y: visible.map(p => p[column]),
+          line: { color, width: 1.8, ...style },
+          hovertemplate: "%{x|%Y-%m-%d}<br><b>" + name + "</b> " + format + "<extra></extra>",
+        });
+      };
+    }
+
+    // Plotly's own log ticks turn into a 2, 3, 4… digit run once the range spans a decade.
+    const shown = spy.filter(p => p[0] >= start).map(p => p[1]);
+    const lo = Math.min(...shown), hi = Math.max(...shown);
+    let ticks = [25, 50, 100, 200, 300, 400, 500, 600, 800, 1000].filter(v => v >= lo * 0.95 && v <= hi * 1.05);
+    while (ticks.length > 5) ticks = ticks.filter((_, i) => i % 2 === 0);
+    const price = panel("", [0.80, 1], spy, "SPY · log scale", "#A78BFA",
+                        { type: "log", tickvals: ticks, ticktext: ticks.map(String) });
+    price("SPY", 1, "$%{y:.2f}");
+    const code = futures ? index.toUpperCase() + " " : "";
+    const net = panel("2", [0.53, 0.73], futures?.points || [],
+      narrow ? code + "net · % of open interest" : "Asset managers · " + code + "net % of open interest",
+      "#F0A868", { ticksuffix: "%" });
+    net(code + "net", 1, "%{y:.1f}%");
+    if (futures) {
+      layout.shapes.push({
+        type: "line", xref: "paper", x0: 0, x1: 1, yref: "y2", y0: futures.median, y1: futures.median,
+        line: { color: "#F0A868", width: 1.3, dash: "dot" },
+      });
+    }
+    const alloc = panel("3", [0.27, 0.46], stocks, "AAII stock allocation · monthly",
+                        "#34D399", { ticksuffix: "%" });
+    alloc("Stocks", 1, "%{y:.1f}%", { shape: "hv" });
+    const spread = panel("4", [0, 0.20], sentiment,
+      narrow ? "AAII bull − bear · weekly & 4W" : "AAII bull − bear · weekly and 4-week average",
+      "#93C5FD", { zeroline: true, zerolinecolor: "#6B7078", dtick: 20 });
+    spread("Weekly", 1, "%{y:+.1f} pp", { color: "rgba(147,197,253,0.5)", width: 1 });
+    spread("4-week avg", 2, "%{y:+.1f} pp", { width: 2.5 });
+    Plotly.react(chart, traces, layout, chartConfig);
+  }
+
+  view.querySelectorAll("[data-pos-index], [data-pos-range]").forEach(btn => {
+    const key = btn.dataset.posIndex;
+    if (key) {
+      btn.disabled = !pos.cftc[key];
+      btn.classList.toggle("active", !btn.disabled && key === index);
+    }
+    btn.addEventListener("click", () => {
+      btn.parentElement.querySelector(".active").classList.remove("active");
+      btn.classList.add("active");
+      if (key) index = key;
+      else range = btn.dataset.posRange;
       render();
     });
   });

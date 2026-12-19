@@ -8,7 +8,7 @@ result.
 
 ## What the page shows
 
-The page is one self-contained `index.html` with fifteen numbered cards. Cards
+The page is one self-contained `index.html` with sixteen numbered cards. Cards
 01 to 04 have a Forward / Trailing lens toggle.
 
 | Card | Content |
@@ -28,12 +28,16 @@ The page is one self-contained `index.html` with fifteen numbered cards. Cards
 | 13 | VIX / VIX3M against SPY with backwardation bands, a 9D to 6M term-curve snapshot, and forward SPY returns by curve state and exit |
 | 14 | Daily default v2 VX calendar-spread and Z1 short-UVXY rule outputs, next actions, and last five closed trades |
 | 15 | Forward returns by breadth quintile for SPY or QQQ over 1, 3, 6 and 12 months, with 200-day and 50-day breadth and today's quintile highlighted |
+| 16 | Positioning: institutions and individuals. SPY, asset managers’ net S&P 500 or Nasdaq-100 futures positions as a share of open interest, AAII stock allocation and AAII bull minus bear sentiment with its four-week average |
 
 The page date is the date of the latest Koyfin P/E reading. Each card shows
 the date of its own data. A source that failed to fetch, or whose data is
 older than the page date, turns red on its cards and is named in the
 masthead. Cboe closes and MacroMicro member counts may trail by one session
-before being marked stale. If the page itself is more than four days old, a
+before being marked stale. Weekly CFTC and AAII sentiment reports may trail
+by eight and six sessions respectively. Monthly AAII allocation readings are
+dated the first of the month and may trail by 50 sessions.
+If the page itself is more than four days old, a
 banner says so.
 
 ## Pipeline
@@ -67,6 +71,13 @@ The production scripts use only the Python standard library.
 | Cboe (`cboe_vix`) | Daily VIX, VIX3M, VIX9D and VIX6M closes | `data/vix.csv`, `data/vix3m.csv`, `data/vix9d.csv`, `data/vix6m.csv` |
 | Cboe (`cboe_vx`) | Monthly VX daily settles, expiry window from 400 calendar days ago through the fifth upcoming monthly | `data/vx_settle.csv` (`date,expiry,settle`; merged history) |
 | MacroMicro (`advance_decline`) | S&P 500 advancers, unchanged and decliners, chart 136200, stats 76090, 76092 and 76091 | `data/sp500_ad.csv` |
+| CFTC (`cftc`) | Weekly Traders in Financial Futures, dataset `gpe5-46if`, from June 2006. E-mini S&P 500 (`13874A`) and Nasdaq-100 (`209742`) open interest and long and short counts for asset managers and leveraged funds | `data/cftc_es.csv`, `data/cftc_nq.csv` |
+| AAII via MacroMicro (`aaii_sentiment`) | Weekly bullish, neutral and bearish shares since January 2009, chart 20828, stats 6783, 6784 and 6785 | `data/aaii_sentiment.csv` |
+| AAII via MacroMicro (`aaii_allocation`) | Monthly stock, bond and cash allocations since January 1992, chart 23218, stats 7363, 7366 and 7367 | `data/aaii_allocation.csv` |
+
+Card 16 charts asset managers only. The 10-week change compares each
+report with the last one dated at least 70 calendar days earlier. Percentiles
+count the share of each measure’s full history strictly below its latest value.
 
 Koyfin is called through its unauthenticated web API. The instrument IDs are
 in `fetch.py`. The numeric series IDs (20052 for the S&P 500, 20517 to 20527

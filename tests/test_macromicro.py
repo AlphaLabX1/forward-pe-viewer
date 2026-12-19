@@ -107,6 +107,27 @@ class StatSelectionTest(unittest.TestCase):
         with mock.patch.object(fetch, "fetch_mm_chart", return_value=chart):
             self.assertEqual(fetch.fetch_sp500_ad(), [["2026-01-02", 287, 6, 210]])
 
+    def test_aaii_sentiment_selects_bull_neutral_bear_by_stat_id(self):
+        chart = self.chart([
+            (6785, [["2026-01-08", 35]]),
+            (6783, [["2026-01-08", 40]]),
+            (6784, [["2026-01-08", 25]]),
+        ])
+        with mock.patch.object(fetch, "fetch_mm_chart", return_value=chart) as get:
+            self.assertEqual(fetch.fetch_aaii_sentiment(), [["2026-01-08", 40, 25, 35]])
+            get.assert_called_once_with(20828, "us-aaii-sentimentsurvey")
+
+    def test_aaii_allocation_selects_stocks_bonds_cash_by_stat_id(self):
+        chart = self.chart([
+            (7366, [["2026-01-01", 15]]),
+            (9999, [["2026-01-01", 77]]),
+            (7367, [["2026-01-01", 20]]),
+            (7363, [["2026-01-01", 65]]),
+        ])
+        with mock.patch.object(fetch, "fetch_mm_chart", return_value=chart) as get:
+            self.assertEqual(fetch.fetch_aaii_allocation(), [["2026-01-01", 65, 15, 20]])
+            get.assert_called_once_with(23218, "aaii-asset-allocation-survey")
+
 
 if __name__ == "__main__":
     unittest.main()
