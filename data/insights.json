@@ -1,18 +1,18 @@
 {
   "findings": [
     {
-      "title": "Materials' 59-point lens gap is extreme",
-      "body": "Materials trades at a forward P/E of 15.69 but a trailing P/E of 33.06, a 59-point percentile gap between the two lenses. That spread is the widest in the table and implies analysts expect 111 percent earnings growth, a bet that the sector's current earnings trough is about to reverse sharply."
+      "title": "Real Estate's forward multiple is a mirage",
+      "body": "Real Estate's forward P/E sits at the 76th percentile while its trailing multiple is at the 34th, a 43-point gap that is the widest in the table. Analysts are pricing in a 9 percent earnings decline, so the rich forward valuation is not a growth bet but a bet on asset values or sentiment — a fragile basis for a 46-point one-month re-rating."
     },
     {
-      "title": "Real Estate's re-rating ignores earnings decline",
-      "body": "Real Estate's forward percentile jumped 18 points in a month to 62, yet its implied next-12m earnings growth is a 4 percent decline. The market is paying up for a sector whose forward multiple is already 37.51, suggesting the re-rating is driven by multiple expansion rather than any improvement in fundamentals."
+      "title": "Materials' forward lens implies a profit surge",
+      "body": "Materials trades at a trailing P/E of 31.81, in the 64th percentile, yet its forward multiple is at the 12th percentile. The 52 percent compression implies 109 percent earnings growth, an extraordinary assumption that the market is already discounting — leaving little room for disappointment if the surge falters."
     },
     {
-      "title": "Utilities' forward multiple sits at a floor",
-      "body": "Utilities' trailing P/E sits at the 2nd percentile of its five-year range, yet its forward P/E is at the 27th percentile. That 24-point gap shows analysts expect only 4 percent earnings growth, so the forward multiple is not cheap in absolute terms — the sector is being valued as a low-growth bond proxy, not as a recovery story."
+      "title": "Utilities' forward optimism clashes with flat growth",
+      "body": "Utilities' forward P/E is at the 30th percentile, but its trailing multiple is near a five-year low at the 3rd percentile, a 27-point gap. With only 4 percent implied earnings growth, the forward lens is not underwriting expansion — it is simply less pessimistic, a subtle shift that has already pushed the multiple 10 points richer in a month."
     }
   ],
   "model": "~deepseek/deepseek-v4-flash-latest",
-  "as_of": "2026-12-18"
+  "as_of": "2026-12-21"
 }
