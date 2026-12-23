@@ -1,18 +1,18 @@
 {
   "findings": [
     {
-      "title": "Real Estate's forward multiple is a mirage",
-      "body": "Real Estate's forward P/E sits at the 76th percentile while its trailing multiple is at the 34th, a 43-point gap that is the widest in the table. Analysts are pricing in a 9 percent earnings decline, so the rich forward valuation is not a growth bet but a bet on asset values or sentiment — a fragile basis for a 46-point one-month re-rating."
+      "title": "Real Estate's forward multiple defies earnings decline",
+      "body": "Real Estate trades at 38.63x forward, 43 percentile points richer than its trailing lens, yet analysts expect a 9 percent earnings decline. That gap is the widest in the table, and it implies the market is paying up for a sector whose near-term fundamentals are deteriorating."
     },
     {
-      "title": "Materials' forward lens implies a profit surge",
-      "body": "Materials trades at a trailing P/E of 31.81, in the 64th percentile, yet its forward multiple is at the 12th percentile. The 52 percent compression implies 109 percent earnings growth, an extraordinary assumption that the market is already discounting — leaving little room for disappointment if the surge falters."
+      "title": "Materials' 52-point lens gap signals earnings cliff",
+      "body": "Materials' trailing P/E sits at 31.84, 52 percentile points above its forward multiple, the largest divergence anywhere. The market is pricing in 108 percent earnings growth, a bet that either transforms the sector or leaves current holders exposed to a sharp re-rating."
     },
     {
-      "title": "Utilities' forward optimism clashes with flat growth",
-      "body": "Utilities' forward P/E is at the 30th percentile, but its trailing multiple is near a five-year low at the 3rd percentile, a 27-point gap. With only 4 percent implied earnings growth, the forward lens is not underwriting expansion — it is simply less pessimistic, a subtle shift that has already pushed the multiple 10 points richer in a month."
+      "title": "Utilities' cheapness is a five-year anomaly",
+      "body": "Utilities' trailing P/E percentile of 4 is the lowest in the table, yet its forward multiple sits at a 29-point higher percentile. The sector is historically cheap on reported earnings while analysts see only 4 percent growth, a combination that suggests the market has already written off its defensive premium."
     }
   ],
   "model": "~deepseek/deepseek-v4-flash-latest",
-  "as_of": "2026-12-21"
+  "as_of": "2026-12-22"
 }
