@@ -1,18 +1,18 @@
 {
   "findings": [
     {
-      "title": "Real Estate's forward multiple defies earnings decline",
-      "body": "Real Estate trades at 38.63x forward, 43 percentile points richer than its trailing lens, yet analysts expect a 9 percent earnings decline. That gap is the widest in the table, and it implies the market is paying up for a sector whose near-term fundamentals are deteriorating."
+      "title": "Real Estate's forward multiple outruns its earnings",
+      "body": "Real Estate trades at 38.88x forward, a 43-point percentile gap over its trailing lens, yet analysts expect a 9 percent earnings decline. The market is paying a premium for contraction, which suggests the forward multiple is being driven by yield demand rather than profit expectations."
     },
     {
-      "title": "Materials' 52-point lens gap signals earnings cliff",
-      "body": "Materials' trailing P/E sits at 31.84, 52 percentile points above its forward multiple, the largest divergence anywhere. The market is pricing in 108 percent earnings growth, a bet that either transforms the sector or leaves current holders exposed to a sharp re-rating."
+      "title": "Materials' growth bet is extreme",
+      "body": "Materials shows a 52-point percentile gap with trailing richer, as forward P/E sits at 15.41 versus 31.92 trailing. That implies a 107 percent earnings surge, an unusually aggressive assumption that the market is underwriting at the sector's cheapest forward percentile in five years."
     },
     {
-      "title": "Utilities' cheapness is a five-year anomaly",
-      "body": "Utilities' trailing P/E percentile of 4 is the lowest in the table, yet its forward multiple sits at a 29-point higher percentile. The sector is historically cheap on reported earnings while analysts see only 4 percent growth, a combination that suggests the market has already written off its defensive premium."
+      "title": "Utilities' forward price ignores flat growth",
+      "body": "Utilities' forward P/E of 17.75 sits at the 35th percentile, 31 points richer than its trailing lens, despite only 4 percent implied earnings growth. The multiple compression is minimal, so the valuation gap is mostly a re-rating, not a profit story."
     }
   ],
   "model": "~deepseek/deepseek-v4-flash-latest",
-  "as_of": "2026-12-22"
+  "as_of": "2026-12-23"
 }
