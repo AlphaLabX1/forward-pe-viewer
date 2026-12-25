@@ -1,18 +1,18 @@
 {
   "findings": [
     {
-      "title": "Real Estate's forward multiple outruns its earnings",
-      "body": "Real Estate trades at 38.88x forward, a 43-point percentile gap over its trailing lens, yet analysts expect a 9 percent earnings decline. The market is paying a premium for contraction, which suggests the forward multiple is being driven by yield demand rather than profit expectations."
+      "title": "Real Estate's forward multiple defies earnings decline",
+      "body": "Real Estate trades at 39.45x forward, a 42-point percentile gap richer than its trailing lens, yet analysts expect a 9 percent earnings decline. That combination implies the market is paying a premium for shrinking earnings, an unusual posture for a sector at the 85th percentile of its own range."
     },
     {
-      "title": "Materials' growth bet is extreme",
-      "body": "Materials shows a 52-point percentile gap with trailing richer, as forward P/E sits at 15.41 versus 31.92 trailing. That implies a 107 percent earnings surge, an unusually aggressive assumption that the market is underwriting at the sector's cheapest forward percentile in five years."
+      "title": "Materials' forward lens sees earnings doubling",
+      "body": "Materials' forward P/E of 15.57 sits at the 14th percentile while its trailing multiple is 30.93, a 41-point gap with the trailing lens richer. The implied 99 percent earnings growth is the market's bet on a dramatic profit recovery, but the forward percentile near the bottom of its five-year range suggests skepticism about that forecast."
     },
     {
-      "title": "Utilities' forward price ignores flat growth",
-      "body": "Utilities' forward P/E of 17.75 sits at the 35th percentile, 31 points richer than its trailing lens, despite only 4 percent implied earnings growth. The multiple compression is minimal, so the valuation gap is mostly a re-rating, not a profit story."
+      "title": "Utilities' forward percentile far outruns trailing",
+      "body": "Utilities' forward P/E percentile is 39 versus a trailing percentile of 6, a 33-point gap despite only 4 percent implied earnings growth. The forward lens has repriced the sector 15 points richer in a week, yet the trailing multiple barely moved, signaling the rally is built on expectations rather than reported results."
     }
   ],
   "model": "~deepseek/deepseek-v4-flash-latest",
-  "as_of": "2026-12-23"
+  "as_of": "2026-12-24"
 }

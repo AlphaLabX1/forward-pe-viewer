@@ -1,52 +1,52 @@
 {
-  "generated_at": "2026-12-24T14:45:46+00:00",
+  "generated_at": "2026-12-25T14:39:14+00:00",
   "sources": {
     "koyfin_pe": {
       "ok": true,
-      "as_of": "2026-12-23",
-      "prior_as_of": "2026-12-22",
+      "as_of": "2026-12-24",
+      "prior_as_of": "2026-12-23",
       "error": null
     },
     "koyfin_prices": {
       "ok": true,
-      "as_of": "2026-12-23",
-      "prior_as_of": "2026-12-22",
+      "as_of": "2026-12-24",
+      "prior_as_of": "2026-12-23",
       "error": null
     },
     "us10y": {
       "ok": true,
       "as_of": "2026-12-24",
-      "prior_as_of": "2026-12-23",
+      "prior_as_of": "2026-12-24",
       "error": null
     },
     "fear_greed": {
       "ok": true,
       "as_of": "2026-12-24",
-      "prior_as_of": "2026-12-23",
+      "prior_as_of": "2026-12-24",
       "error": null
     },
     "breadth": {
       "ok": true,
-      "as_of": "2026-12-23",
-      "prior_as_of": "2026-12-21",
+      "as_of": "2026-12-24",
+      "prior_as_of": "2026-12-23",
       "error": null
     },
     "advance_decline": {
       "ok": true,
-      "as_of": "2026-12-23",
-      "prior_as_of": "2026-12-22",
+      "as_of": "2026-12-24",
+      "prior_as_of": "2026-12-23",
       "error": null
     },
     "cftc": {
       "ok": true,
       "as_of": "2026-12-21",
-      "prior_as_of": "2026-12-16",
+      "prior_as_of": "2026-12-21",
       "error": null
     },
     "aaii_sentiment": {
       "ok": true,
       "as_of": "2026-12-24",
-      "prior_as_of": "2026-12-17",
+      "prior_as_of": "2026-12-24",
       "error": null
     },
     "aaii_allocation": {
@@ -57,14 +57,14 @@
     },
     "cboe_vix": {
       "ok": true,
-      "as_of": "2026-12-23",
-      "prior_as_of": "2026-12-22",
+      "as_of": "2026-12-24",
+      "prior_as_of": "2026-12-23",
       "error": null
     },
     "cboe_vx": {
       "ok": true,
-      "as_of": "2026-12-23",
-      "prior_as_of": "2026-12-22",
+      "as_of": "2026-12-24",
+      "prior_as_of": "2026-12-23",
       "error": null
     }
   }
