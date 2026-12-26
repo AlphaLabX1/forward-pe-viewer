@@ -1,16 +1,16 @@
 {
   "findings": [
     {
-      "title": "Real Estate's forward multiple defies earnings decline",
-      "body": "Real Estate trades at 39.45x forward, a 42-point percentile gap richer than its trailing lens, yet analysts expect a 9 percent earnings decline. That combination implies the market is paying a premium for shrinking earnings, an unusual posture for a sector at the 85th percentile of its own range."
+      "title": "Real Estate's forward multiple defies earnings reality",
+      "body": "Real Estate trades at a 39.45 forward P/E, a 42-point percentile gap over its trailing lens, yet analysts imply a 9 percent earnings decline. The market is paying a record premium for shrinking profits, a disconnect that suggests the forward estimate is pricing in a recovery the trailing numbers do not support."
     },
     {
-      "title": "Materials' forward lens sees earnings doubling",
-      "body": "Materials' forward P/E of 15.57 sits at the 14th percentile while its trailing multiple is 30.93, a 41-point gap with the trailing lens richer. The implied 99 percent earnings growth is the market's bet on a dramatic profit recovery, but the forward percentile near the bottom of its five-year range suggests skepticism about that forecast."
+      "title": "Materials' earnings rebound is priced for perfection",
+      "body": "Materials shows a 50 percent multiple compression between trailing and forward P/Es, with implied growth of 99 percent. That is the steepest earnings rebound assumption in the table, yet the forward percentile sits at just 14, meaning the market is still skeptical the recovery will materialize."
     },
     {
-      "title": "Utilities' forward percentile far outruns trailing",
-      "body": "Utilities' forward P/E percentile is 39 versus a trailing percentile of 6, a 33-point gap despite only 4 percent implied earnings growth. The forward lens has repriced the sector 15 points richer in a week, yet the trailing multiple barely moved, signaling the rally is built on expectations rather than reported results."
+      "title": "Utilities' forward premium hides flat earnings",
+      "body": "Utilities' forward P/E of 17.90 sits at the 39th percentile, 33 points richer than its trailing percentile of 6, despite implied growth of only 4 percent. The market has repriced the sector's safety premium without any earnings acceleration, leaving valuation stretched relative to its own history."
     }
   ],
   "model": "~deepseek/deepseek-v4-flash-latest",

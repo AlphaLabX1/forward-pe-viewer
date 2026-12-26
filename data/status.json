@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-25T14:39:14+00:00",
+  "generated_at": "2026-12-26T14:03:01+00:00",
   "sources": {
     "koyfin_pe": {
       "ok": true,
       "as_of": "2026-12-24",
-      "prior_as_of": "2026-12-23",
+      "prior_as_of": "2026-12-24",
       "error": null
     },
     "koyfin_prices": {
       "ok": true,
       "as_of": "2026-12-24",
-      "prior_as_of": "2026-12-23",
+      "prior_as_of": "2026-12-24",
       "error": null
     },
     "us10y": {
@@ -28,13 +28,13 @@
     "breadth": {
       "ok": true,
       "as_of": "2026-12-24",
-      "prior_as_of": "2026-12-23",
+      "prior_as_of": "2026-12-24",
       "error": null
     },
     "advance_decline": {
       "ok": true,
       "as_of": "2026-12-24",
-      "prior_as_of": "2026-12-23",
+      "prior_as_of": "2026-12-24",
       "error": null
     },
     "cftc": {
@@ -58,13 +58,13 @@
     "cboe_vix": {
       "ok": true,
       "as_of": "2026-12-24",
-      "prior_as_of": "2026-12-23",
+      "prior_as_of": "2026-12-24",
       "error": null
     },
     "cboe_vx": {
       "ok": true,
       "as_of": "2026-12-24",
-      "prior_as_of": "2026-12-23",
+      "prior_as_of": "2026-12-24",
       "error": null
     }
   }
