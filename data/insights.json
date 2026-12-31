@@ -1,18 +1,18 @@
 {
   "findings": [
     {
-      "title": "Materials' 98% growth bet is extreme",
-      "body": "Materials sits at the 15th percentile on forward earnings but the 57th on trailing, a 42-point gap that is the widest in the table. The market is underwriting a 98 percent earnings surge next year, which would be a historic inflection for a sector that has not shown it."
+      "title": "Materials' 50% compression bets on 99% growth",
+      "body": "Materials trades at 15.37x forward versus 30.63x trailing, a 50 percent gap that is the widest in the table. The market is underwriting a near doubling of earnings, which would be a remarkable turnaround for a sector whose forward percentile has collapsed 21 points in a month."
     },
     {
-      "title": "Utilities' rich forward multiple defies flat growth",
-      "body": "Utilities trades at the 37th percentile forward versus the 6th percentile trailing, a 31-point gap despite only 4 percent implied earnings growth. That compression is not a growth story — it is a bid for safety that has pushed the forward multiple far above its own recent history."
+      "title": "Utilities' forward premium hides flat earnings",
+      "body": "Utilities sits at the 32nd percentile on forward earnings but the 4th on trailing, a 28-point gap despite implied growth of just 4 percent. That disconnect means the market is paying up for stability, not expansion, at a time when the sector's own five-year range says it is cheap only because reported earnings are unusually depressed."
     },
     {
-      "title": "Real Estate's week-long valuation whiplash",
-      "body": "Real Estate's forward percentile dropped 27 points in one week, the sharpest move in the table, yet its forward P/E of 37.08 remains the highest of any sector. The multiple barely budged while the rank collapsed, meaning the swing is mostly about other sectors, not a repricing of real estate itself."
+      "title": "Real Estate's week-long plunge contradicts month trend",
+      "body": "Real Estate's forward percentile dropped 39 points in one week yet is 17 points richer over the month, implying a violent reversal that has erased most of a recent rally. The forward multiple at 36.52x still prices in a 10 percent earnings decline, so the market is paying a premium for shrinking profits."
     }
   ],
   "model": "~deepseek/deepseek-v4-flash-latest",
-  "as_of": "2026-12-29"
+  "as_of": "2026-12-30"
 }

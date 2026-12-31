@@ -1,56 +1,56 @@
 {
-  "generated_at": "2026-12-30T14:58:28+00:00",
+  "generated_at": "2026-12-31T15:12:45+00:00",
   "sources": {
     "koyfin_pe": {
       "ok": true,
-      "as_of": "2026-12-29",
-      "prior_as_of": "2026-12-28",
+      "as_of": "2026-12-30",
+      "prior_as_of": "2026-12-29",
       "error": null
     },
     "koyfin_prices": {
       "ok": true,
-      "as_of": "2026-12-29",
-      "prior_as_of": "2026-12-28",
+      "as_of": "2026-12-30",
+      "prior_as_of": "2026-12-29",
       "error": null
     },
     "us10y": {
       "ok": true,
-      "as_of": "2026-12-30",
-      "prior_as_of": "2026-12-29",
+      "as_of": "2026-12-31",
+      "prior_as_of": "2026-12-30",
       "error": null
     },
     "fear_greed": {
       "ok": true,
+      "as_of": "2026-12-31",
+      "prior_as_of": "2026-12-30",
+      "error": null
+    },
+    "breadth": {
+      "ok": false,
+      "as_of": "2026-12-29",
+      "prior_as_of": "2026-12-29",
+      "error": "HTTP 423: {\"detail\":\"Our browser was detected by target site. Retry the request or try adjusting proxy country, proxy type and browser rendering settings. Our documentation: https://docs.scrapingant.com/ and su",
+      "missing": [
+        "breadth"
+      ]
+    },
+    "advance_decline": {
+      "ok": true,
       "as_of": "2026-12-30",
       "prior_as_of": "2026-12-29",
       "error": null
     },
-    "breadth": {
-      "ok": true,
-      "as_of": "2026-12-29",
-      "prior_as_of": "2026-12-29",
-      "error": null
-    },
-    "advance_decline": {
-      "ok": true,
-      "as_of": "2026-12-29",
-      "prior_as_of": "2026-12-28",
-      "error": null
-    },
     "cftc": {
       "ok": true,
-      "as_of": "2026-12-21",
+      "as_of": "2026-12-28",
       "prior_as_of": "2026-12-21",
       "error": null
     },
     "aaii_sentiment": {
-      "ok": false,
-      "as_of": "2026-12-24",
+      "ok": true,
+      "as_of": "2026-12-31",
       "prior_as_of": "2026-12-24",
-      "error": "HTTP 423: {\"detail\":\"Our browser was detected by target site. Retry the request or try adjusting proxy country, proxy type and browser rendering settings. Our documentation: https://docs.scrapingant.com/ and su",
-      "missing": [
-        "aaii_sentiment"
-      ]
+      "error": null
     },
     "aaii_allocation": {
       "ok": true,
@@ -60,14 +60,14 @@
     },
     "cboe_vix": {
       "ok": true,
-      "as_of": "2026-12-29",
-      "prior_as_of": "2026-12-28",
+      "as_of": "2026-12-30",
+      "prior_as_of": "2026-12-29",
       "error": null
     },
     "cboe_vx": {
       "ok": true,
-      "as_of": "2026-12-29",
-      "prior_as_of": "2026-12-28",
+      "as_of": "2026-12-30",
+      "prior_as_of": "2026-12-29",
       "error": null
     }
   }
