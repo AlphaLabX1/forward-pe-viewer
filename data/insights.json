@@ -1,18 +1,18 @@
 {
   "findings": [
     {
-      "title": "Materials' 50% compression bets on 99% growth",
-      "body": "Materials trades at 15.37x forward versus 30.63x trailing, a 50 percent gap that is the widest in the table. The market is underwriting a near doubling of earnings, which would be a remarkable turnaround for a sector whose forward percentile has collapsed 21 points in a month."
+      "title": "Materials' 100% earnings bet",
+      "body": "Materials trades at 15.36x forward versus 30.74x trailing, a 50 percent compression that implies 100 percent earnings growth. That is the market underwriting a doubling of profits, a far more aggressive assumption than any other sector in the table."
     },
     {
-      "title": "Utilities' forward premium hides flat earnings",
-      "body": "Utilities sits at the 32nd percentile on forward earnings but the 4th on trailing, a 28-point gap despite implied growth of just 4 percent. That disconnect means the market is paying up for stability, not expansion, at a time when the sector's own five-year range says it is cheap only because reported earnings are unusually depressed."
+      "title": "Health Care's extreme forward premium",
+      "body": "Health Care's forward P/E sits at the 91st percentile of its five-year range while its trailing multiple is only at the 72nd. The 44 percent compression between lenses implies 79 percent earnings growth, a bet on margin expansion that looks unusually rich for a sector near its own ceiling."
     },
     {
-      "title": "Real Estate's week-long plunge contradicts month trend",
-      "body": "Real Estate's forward percentile dropped 39 points in one week yet is 17 points richer over the month, implying a violent reversal that has erased most of a recent rally. The forward multiple at 36.52x still prices in a 10 percent earnings decline, so the market is paying a premium for shrinking profits."
+      "title": "Utilities' forward lens is a mirage",
+      "body": "Utilities' trailing P/E is at the 2nd percentile, yet its forward multiple is at the 28th, a 26-point gap with only 4 percent implied earnings growth. The forward lens is barely cheaper than trailing, so the percentile jump mostly reflects how depressed reported earnings have been, not a real valuation shift."
     }
   ],
   "model": "~deepseek/deepseek-v4-flash-latest",
-  "as_of": "2026-12-30"
+  "as_of": "2026-12-31"
 }
